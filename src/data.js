@@ -6,9 +6,9 @@ export const resumeData = {
     avatarLink: "https://vue-color-avatar.vercel.app/",
     currentStatus: "正在看机会",
     expectedJob: "高级前端开发工程师",
-    yearsOfExperience: "4 年工作经验",
+    yearsOfExperience: "5 年工作经验",
     introduction:
-      "4 年的 PC 、移动端 Web <b>工程化</b>开发经验；熟练掌握 Vue.js 和 React.js 技术栈 <b>B、C 端开发</b>；善于通过使用工具、开发<b>工具提升效率</b>；注重<b>细节与质量</b>；乐于学习、热爱开源、热爱技术；有丰富的<b>跨团队协作</b>经验。",
+      "5 年 Web 前端与<b>工程化</b>开发经验，深耕 TypeScript、React 与 Vue 生态，擅长从 0 到 1 搭建企业级设计系统与高复杂 B 端应用。注重<b>性能优化与交互细节</b>，有丰富的跨团队协作与开源项目维护经验。",
     currentCity: "上海",
     expectedCity: "",
     education: [
@@ -16,65 +16,63 @@ export const resumeData = {
         name: "京海大学",
         degree: "硕士",
         dateRange: "2018/09 ~ 2020/06",
-        major: "计算机科学",
-        duration: "2年",
+        major: "计算机科学与技术",
+        duration: "2 年",
       },
       {
         name: "京海大学",
         degree: "本科",
         dateRange: "2014/09 ~ 2018/06",
-        major: "计算机科学",
-        duration: "4年",
+        major: "软件工程",
+        duration: "4 年",
       },
     ],
     phoneNumber: "1336666****",
     magicCode: "7777",
-    email: "johndoe@gmail.com",
+    email: "johndoe@example.com",
     skillTags: [
+      "TypeScript",
+      "React",
       "Vue.js",
       "Next.js",
+      "Vite",
       "Node.js",
-      "Git",
       "SCSS",
-      "微信小程序",
-      "Figma",
-      "Chrome扩展",
-      "Electron",
+      "Design Systems",
+      "Web Performance",
     ],
     workedCompanies: [
       {
-        name: "一家公司",
-        link: "https://www.baidu.com/",
-        dateRange: "2021/01 ~ 2024/01",
-        dateRangeYears: "3 年",
+        name: "星云数科（NovaCloud）",
+        link: "https://example.com/novacloud",
+        dateRange: "2022/04 ~ 至今",
+        dateRangeYears: "3.5 年",
         jobTitle: "高级前端开发工程师",
-        tags: ["HTML", "CSS", "JavaScript"],
+        tags: ["TypeScript", "React", "Next.js", "Vite", "Design System"],
         projects: [
           {
             duties: [
-              "负责公司网站前端开发工作，参与多个项目的前端设计和开发",
-              "熟练掌握HTML、CSS、JavaScript等前端技术，能够独立完成页面布局和交互效果的实现",
-
-              "参与过多个项目的需求分析和产品设计，能够根据用户需求进行页面优化和功能改进",
-              "与后端工程师密切合作，确保前后端数据的顺畅传输和页面的良好展示",
+              "主导企业级数据分析 SaaS 平台的前端架构演进，将旧版 Webpack 工程迁移至 Vite + pnpm Monorepo，本地冷启动耗时从 38s 降至 2.1s，CI 构建提速 62%",
+              "从 0 到 1 设计并落地内部组件库与 Design Tokens 体系，覆盖 45+ 高频业务组件并达成 WCAG AA 无障碍标准，在 6 条产品线中复用率超过 85%",
+              "针对十万级行数据的可视化报表与筛选器做专项优化，通过虚拟滚动、请求去重与按需分包，将核心页面 Core Web Vitals 中的 LCP 从 4.1s 压降至 1.4s",
+              "推动前端代码规范、Playwright 端到端回归测试与灰度发布流程落地，线上前端 P1 故障率同比下降 70%",
             ],
           },
         ],
       },
       {
-        name: "另一个公司",
-        dateRange: "2020/01 ~ 2021/01",
-        dateRangeYears: "1 年",
+        name: "像素工坊（PixelCraft）",
+        link: "https://example.com/pixelcraft",
+        dateRange: "2020/07 ~ 2022/03",
+        dateRangeYears: "1.5 年",
         jobTitle: "前端开发工程师",
-        tags: [],
+        tags: ["Vue.js", "TypeScript", "SCSS", "WebSocket", "Electron"],
         projects: [
           {
             duties: [
-              "负责公司网站前端开发工作，参与多个项目的前端设计和开发",
-              "熟练掌握HTML、CSS、JavaScript等前端技术，能够独立完成页面布局和交互效果的实现",
-
-              "参与过多个项目的需求分析和产品设计，能够根据用户需求进行页面优化和功能改进",
-              "与后端工程师密切合作，确保前后端数据的顺畅传输和页面的良好展示",
+              "负责在线协作白板与设计评审系统的核心交互开发，基于 WebSocket 与增量状态同步实现多端实时批注与光标协同，稳定支持单房间 80+ 并发用户",
+              "独立封装桌面端 Electron 壳工程与自动更新机制，打通本地字体读取与快捷键系统，客户端日活占比提升至 42%",
+              "重构移动端 H5 预览与分享链路，优化图片懒加载与首屏骨架屏体验，移动端跳出率降低 23%",
             ],
           },
         ],
@@ -83,37 +81,38 @@ export const resumeData = {
     projects: [
       {
         title:
-          '<a class="content-link" href="https://baidu.com/" target="_blank">一个项目</a>',
-        description: "这个项目的简述",
-        dateRange: "2021/01 ~ 2024/01",
+          '<a class="content-link" href="https://github.com/example/flow-ui" target="_blank" rel="noreferrer">FlowUI 开源组件库</a>',
+        description:
+          "面向现代 Web 应用的轻量级无障碍 React 组件库，支持按需加载与暗黑模式。",
+        dateRange: "2023/06 ~ 至今",
         duties: [
-          "负责电商平台前端页面的设计和开发工作，实现了商品展示、购物车、订单管理等功能",
-          "使用Vue.js框架搭建前端页面，实现了页面的动态加载和交互效果",
-          "与后端工程师协作，确保数据的准确传输和页面的良好展示",
+          "设计无样式原语（Headless Primitives）与主题变量分离架构，gzip 后核心包体积控制在 14KB 以内，支持完整键盘导航与屏幕阅读器语义",
+          "搭建自动化文档站、Storybook 视觉回归与 Changesets 发版流，累计获得 1.8k+ GitHub Stars 与 30+ 社区贡献者",
         ],
       },
       {
         title:
-          '<a class="content-link" href="https://baidu.com/" target="_blank">一个项目</a>',
-        description: "这个项目的简述",
+          '<a class="content-link" href="https://github.com/example/pulseboard" target="_blank" rel="noreferrer">PulseBoard 性能监控面板</a>',
+        description: "轻量级前端 Core Web Vitals 与异常日志实时聚合看板。",
+        dateRange: "2022/08 ~ 2023/05",
         duties: [
-          "负责电商平台前端页面的设计和开发工作，实现了商品展示、购物车、订单管理等功能",
-          "使用Vue.js框架搭建前端页面，实现了页面的动态加载和交互效果",
-          "与后端工程师协作，确保数据的准确传输和页面的良好展示",
+          "开发小于 3KB 的浏览器端 SDK，无侵入采集 LCP、INP、CLS 及 JS 运行时错误，并通过 sendBeacon 实现页面卸载前的可靠上报",
+          "在 Web Worker 中完成大批量时序日志的聚合计算与异常聚类，确保主线程图表交互稳定保持 60fps",
         ],
       },
     ],
     certificates: {
-      items: ["英语6级", "普通话一级甲等"],
+      items: ["大学英语六级（CET-6）", "AWS Certified Cloud Practitioner"],
     },
     languages: {
-      items: ["汉语（母语）", "英语（流利）"],
+      items: ["中文（母语）", "英语（可作为工作语言）"],
     },
     links: {
       items: [
-        { title: "个人博客", href: "https://baidu.com" },
-        { title: "关于我", href: "https://baidu.com" },
-        { title: "GitHub", href: "https://github.com" },
+        { title: "GitHub", href: "https://github.com/example" },
+        { title: "个人主页", href: "https://example.com" },
+        { title: "技术博客", href: "https://blog.example.com" },
+        { title: "LinkedIn", href: "https://linkedin.com/in/example" },
       ],
     },
     footer: "",
@@ -124,77 +123,76 @@ export const resumeData = {
     avatarUrl: "./avatar.jpg",
     avatarLink: "https://vue-color-avatar.vercel.app/",
     currentStatus: "Open to Work",
-    expectedJob: "Senior Front-end Developer",
-    yearsOfExperience: "4 Years of Experience",
+    expectedJob: "Senior Frontend Engineer",
+    yearsOfExperience: "5+ Years Experience",
     introduction:
-      "Front-end developer with more than 5 years of experience working with JavaScript, HTML/CSS to deliver exceptional customer experiences. Adept at contributing to a highly collaborative work environment, finding solutions, and determining customer satisfaction.",
-    currentCity: "Shanghai/Remote",
+      "Frontend engineer with 5+ years of experience building <b>scalable web applications</b> and design systems with TypeScript, React, and Vue. Passionate about <b>web performance, accessibility, and developer tooling</b>, with a track record of shipping high-craft products across distributed teams.",
+    currentCity: "Shanghai · Remote",
     expectedCity: "",
     education: [
       {
         name: "Jinghai University",
-        degree: "Master",
+        degree: "M.S.",
         dateRange: "09/2018 ~ 06/2020",
-        major: "Computer Science",
+        major: "Computer Science and Technology",
         duration: "2 Years",
       },
       {
         name: "Jinghai University",
-        degree: "Bachelor",
+        degree: "B.S.",
         dateRange: "09/2014 ~ 06/2018",
-        major: "Computer Science",
+        major: "Software Engineering",
         duration: "4 Years",
       },
     ],
-    phoneNumber: "+1-2223****",
+    phoneNumber: "+1-555-019-****",
     magicCode: "4455",
-    email: "johndoe@gmail.com",
+    email: "johndoe@example.com",
     skillTags: [
-      "HTML",
-      "CSS",
-      "JavaScript",
+      "TypeScript",
+      "React",
       "Vue.js",
       "Next.js",
+      "Vite",
       "Node.js",
-      "Git",
       "SCSS",
-      "Figma",
-      "Electron",
+      "Design Systems",
+      "Web Performance",
     ],
     workedCompanies: [
       {
-        name: "GOOGOO",
-        type: "contract",
-        link: "https://www.google.com/",
-        dateRange: "01/2021 ~ 01/2024",
-        dateRangeYears: "3 Years",
-        jobTitle: "Senior Front-end Developer",
-        tags: [
-          "Next.js",
-          "Vue.js",
-        ],
+        name: "NovaCloud Technologies",
+        type: "Full-time",
+        link: "https://example.com/novacloud",
+        dateRange: "04/2022 ~ Present",
+        dateRangeYears: "3.5 yrs",
+        jobTitle: "Senior Frontend Engineer",
+        tags: ["TypeScript", "React", "Next.js", "Vite", "Design System"],
         projects: [
           {
             duties: [
-              "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-              "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-              "PDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+              "Led frontend architecture modernization for an enterprise cloud analytics SaaS platform, migrating a legacy Webpack codebase to Vite + pnpm Monorepo; cut local cold starts from 38s to 2.1s and sped up CI builds by 62%.",
+              "Architected an internal component library and Design Tokens system from scratch with 45+ accessible components compliant with WCAG AA, achieving 85%+ adoption across 6 product teams.",
+              "Optimized data-heavy dashboards handling 100k+ rows using virtualized tables, request deduplication, and route-level code splitting, reducing Core Web Vitals LCP from 4.1s to 1.4s.",
+              "Established Playwright end-to-end test suites, strict TypeScript linting, and staged rollouts, cutting production frontend P1 incidents by 70% YoY.",
             ],
           },
         ],
       },
       {
-        name: "FUUFUU",
-        type: "part-time/remote",
-        dateRange: "01/2020 ~ 01/2021",
-        dateRangeYears: "1 Year",
-        jobTitle: "Front-end Developer",
+        name: "PixelCraft Studio",
+        type: "Full-time",
+        link: "https://example.com/pixelcraft",
+        dateRange: "07/2020 ~ 03/2022",
+        dateRangeYears: "1.5 yrs",
+        jobTitle: "Frontend Engineer",
+        tags: ["Vue.js", "TypeScript", "SCSS", "WebSocket", "Electron"],
         projects: [
           {
             duties: [
-              "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-              "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-              "PDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+              "Built real-time collaborative whiteboard and design-review workflows powered by WebSocket delta syncing, supporting 80+ concurrent editors per room with sub-100ms presence updates.",
+              "Developed and maintained the Electron desktop wrapper with auto-updates, native keyboard shortcuts, and local font access, growing desktop client DAU share to 42%.",
+              "Rebuilt mobile web preview and share flows with responsive image pipelines and skeleton loading states, reducing mobile bounce rate by 23%.",
             ],
           },
         ],
@@ -203,41 +201,39 @@ export const resumeData = {
     projects: [
       {
         title:
-          '<a class="content-link" href="https://google.com" target="_blank">Lorem ipsum</a>',
-        description: "",
+          '<a class="content-link" href="https://github.com/example/flow-ui" target="_blank" rel="noreferrer">FlowUI Design System</a>',
+        description:
+          "Lightweight, tree-shakable React component library built on headless accessible primitives with native dark mode.",
+        dateRange: "06/2023 ~ Present",
         duties: [
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-          "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-          "PDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+          "Designed a clean separation between unstyled accessible primitives and CSS variable themes, keeping the core bundle under 14KB gzipped with full keyboard navigation.",
+          "Maintained interactive documentation, Storybook visual regression checks, and automated Changesets releases, growing the repository to 1.8k+ GitHub stars and 30+ contributors.",
         ],
       },
       {
-        title: "Lorem ipsum",
+        title:
+          '<a class="content-link" href="https://github.com/example/pulseboard" target="_blank" rel="noreferrer">PulseBoard Telemetry</a>',
         description:
-          "Enim neque volutpat ac tincidunt vitae semper quis lectus.",
+          "Real-time frontend observability dashboard for Core Web Vitals and client-side error tracking.",
+        dateRange: "08/2022 ~ 05/2023",
         duties: [
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-          "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-          "PDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+          "Authored a <3KB zero-dependency browser SDK capturing LCP, INP, CLS, and runtime exceptions with reliable sendBeacon delivery on page unload.",
+          "Offloaded high-volume time-series aggregation and error grouping to Web Workers, maintaining smooth 60fps chart interactions under heavy load.",
         ],
       },
     ],
-    certificates: { items: [] },
-    languages: {
-      items: ["Chinese (Native)", "English (Professional working proficiency)"],
+    certificates: {
+      items: ["AWS Certified Cloud Practitioner", "CET-6"],
     },
-    selefAssessment: {
-      items: [],
+    languages: {
+      items: ["Chinese (Native)", "English (Professional Working Proficiency)"],
     },
     links: {
       items: [
-        { title: "Blog", href: "https://google.com" },
-        { title: "Portfolio", href: "https://google.com" },
-        { title: "GitHub", href: "https://github.com" },
-        {
-          title: "LinkedIn",
-          href: "https://www.linkedin.com",
-        },
+        { title: "GitHub", href: "https://github.com/example" },
+        { title: "Portfolio", href: "https://example.com" },
+        { title: "Blog", href: "https://blog.example.com" },
+        { title: "LinkedIn", href: "https://linkedin.com/in/example" },
       ],
     },
     footer: "",
@@ -245,5 +241,6 @@ export const resumeData = {
 };
 
 export const linksMap = {
-  "Lorem ipsum": "https://en.wikipedia.org/wiki/Lorem_ipsum",
+  "Core Web Vitals": "https://web.dev/articles/vitals",
+  "WCAG AA": "https://www.w3.org/WAI/WCAG21/quickref/",
 };

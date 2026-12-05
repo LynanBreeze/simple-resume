@@ -3,22 +3,22 @@
   import { resumeData, linksMap } from "./data";
   import { tick, onMount } from "svelte";
 
-  const parseQuery = (searchString)=>{
+  const parseQuery = (searchString) => {
     const searchItems = searchString.slice(1).split("&");
     const query = {};
-    searchItems.forEach((item)=>{
+    searchItems.forEach((item) => {
       const [key, value] = item.split("=");
       query[key] = value;
     });
     return query;
-  }
+  };
 
   let print = false;
   const languages = Object.keys(resumeData);
   const queryLocale = parseQuery(location.search).locale || "";
   let locale = languages.includes(queryLocale)
     ? queryLocale
-    : languages.indexOf("en")
+    : languages.includes("en")
       ? "en"
       : languages[0];
 
@@ -26,7 +26,7 @@
   $: translations = rawTranslations[locale];
   $: if (locale) {
     document.title = `${data.expectedJob}-${data.name}`;
-    document.documentElement.setAttribute('lang', locale);
+    document.documentElement.setAttribute("lang", locale);
   }
 
   const switchLocale = (targetLocale) => {
@@ -35,7 +35,7 @@
       const newUrl = new URL(location.href);
       newUrl.search = `?locale=${targetLocale}`;
       window.history.replaceState({}, null, newUrl.href);
-      document.documentElement.setAttribute('lang', targetLocale);
+      document.documentElement.setAttribute("lang", targetLocale);
     }
   };
 
@@ -110,7 +110,7 @@
       "",
       `**${data.expectedJob}** · ${data.yearsOfExperience}`,
       "",
-      `📍 ${data.currentCity}${data.currentStatus ? ` · ${data.currentStatus}` : ""}`,
+      `${data.currentCity}${data.currentStatus ? ` · ${data.currentStatus}` : ""}`,
       "",
       `- ${translations.phone}: ${data.phoneNumber.replace("****", data.magicCode)}`,
       `- ${translations.email}: [${data.email}](mailto:${data.email})`,
@@ -135,9 +135,13 @@
         `${company.dateRange}${company.dateRangeYears ? ` · ${company.dateRangeYears}` : ""}`
       );
       if (company.type) lines.push(`_${markdownContent(company.type)}_`);
-      if (company.tags?.length) lines.push(`${translations.tags}: ${company.tags.map((tag) => `\`${tag}\``).join(" · ")}`);
+      if (company.tags?.length)
+        lines.push(
+          `${translations.tags}: ${company.tags.map((tag) => `\`${tag}\``).join(" · ")}`
+        );
       company.projects.forEach((project) => {
-        if (project.description) lines.push("", `**${markdownContent(project.description)}**`);
+        if (project.description)
+          lines.push("", `**${markdownContent(project.description)}**`);
         if (project.duties?.length) lines.push("", markdownList(project.duties));
       });
     });
@@ -146,7 +150,9 @@
       lines.push("", `## ${translations.projects}`);
       data.projects.forEach((project) => {
         lines.push("", `### ${markdownContent(project.title)}`);
-        if (project.description) lines.push("", markdownContent(project.description));
+        if (project.dateRange) lines.push(project.dateRange);
+        if (project.description)
+          lines.push("", markdownContent(project.description));
         if (project.duties?.length) lines.push("", markdownList(project.duties));
       });
     }
@@ -161,22 +167,44 @@
     });
 
     if (data.certificates?.items?.length) {
-      lines.push("", `## ${translations.certificates}`, "", markdownList(data.certificates.items));
+      lines.push(
+        "",
+        `## ${translations.certificates}`,
+        "",
+        markdownList(data.certificates.items)
+      );
     }
     if (data.languages?.items?.length) {
-      lines.push("", `## ${translations.languages}`, "", markdownList(data.languages.items));
+      lines.push(
+        "",
+        `## ${translations.languages}`,
+        "",
+        markdownList(data.languages.items)
+      );
     }
 
-    lines.push("", `## ${translations.links}`, "", data.links.items
-      .map((link) => `- [${markdownContent(link.title)}](${link.href})`)
-      .join("\n"));
+    lines.push(
+      "",
+      `## ${translations.links}`,
+      "",
+      data.links.items
+        .map((link) => `- [${markdownContent(link.title)}](${link.href})`)
+        .join("\n")
+    );
 
     return `${lines.join("\n").replace(/\n{3,}/g, "\n\n").trim()}\n`;
   };
 
+  let exported = false;
+  let exportTimer;
+
   const exportMarkdown = () => {
-    const safeName = (data.name || "resume").replace(/[\\/:*?"<>|]+/g, "-").trim();
-    const blob = new Blob([resumeToMarkdown()], { type: "text/markdown;charset=utf-8" });
+    const safeName = (data.name || "resume")
+      .replace(/[\\/:*?"<>|]+/g, "-")
+      .trim();
+    const blob = new Blob([resumeToMarkdown()], {
+      type: "text/markdown;charset=utf-8",
+    });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -185,13 +213,22 @@
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
+
+    exported = true;
+    clearTimeout(exportTimer);
+    exportTimer = setTimeout(() => {
+      exported = false;
+    }, 1500);
   };
 
   onMount(() => {
-    addEventListener("beforeprint", (event) => {
+    addEventListener("beforeprint", () => {
       print = true;
     });
   });
+
+  const displayUrl = (url = "") =>
+    url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
   const formatContentLink = (text) => {
     const keys = Object.keys(linksMap);
@@ -208,28 +245,82 @@
 </script>
 
 <div class={`content-wrapper ${locale}`}>
-  <div class="content">
-    <div class="header">
+  <main class="content">
+    <header class="header">
+      <div class="header-toolbar no-print">
+        <div class="switch-locale">
+          {#each languages as language, index}
+            <button
+              type="button"
+              class={`locale-item ${locale === language ? "active" : ""}`}
+              on:click={() => switchLocale(language)}
+              >{resumeData[language]["language"]}</button
+            >
+            {#if index !== languages.length - 1}
+              <span class="locale-sep" aria-hidden="true">/</span>
+            {/if}
+          {/each}
+        </div>
+        <div class="header-actions">
+          <button class="action-btn" type="button" on:click={printPage}>
+            {translations.print}
+          </button>
+          <button
+            class={`action-btn ${exported ? "exported" : ""}`}
+            type="button"
+            on:click={exportMarkdown}
+          >
+            {exported
+              ? locale === "zh"
+                ? "已导出"
+                : "Exported"
+              : translations.exportMd}
+          </button>
+        </div>
+      </div>
       <div class="avatar-name">
         {#if data.avatarUrl}
-          <a href={data.avatarLink}
-            ><img class="avatar" src={data.avatarUrl} alt="" /></a
+          <a href={data.avatarLink} target="_blank" rel="noreferrer"
+            ><img class="avatar" src={data.avatarUrl} alt={data.name} /></a
           >
         {/if}
         <div class="right">
-          <div class="name">{data.name}</div>
-          <div class="location-status">
-            <span>📍{data.currentCity}</span>
-            <span class="status">{data.currentStatus}</span>
+          <div class="name-row">
+            <h1 class="name">{data.name}</h1>
+            {#if data.currentStatus}
+              <span class="status">{data.currentStatus}</span>
+            {/if}
+          </div>
+          <div class="role-row">
+            <span class="expected-job">{data.expectedJob}</span>
+            {#if data.yearsOfExperience}
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <span class="years-of-experience">{data.yearsOfExperience}</span>
+            {/if}
           </div>
         </div>
       </div>
-      <div class="header-item experience-years">
-        <span class="expected-job mgr-2">{data.expectedJob}</span>
-        <span class="years-of-experience">{data.yearsOfExperience}</span>
-      </div>
-      <div class="header-item">
-        <div class="mgr-2">
+      <div class="header-item header-meta">
+        {#if data.currentCity}
+          <span class="meta-item">
+            <svg
+              class="meta-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>{data.currentCity}</span>
+          </span>
+          <span class="meta-dot" aria-hidden="true">·</span>
+        {/if}
+        <span class="meta-item">
           <span class="mgr-1">{translations["phone"]}:</span><a
             class="phone-number content-link"
             href={`tel:${data.phoneNumber}`}>{data.phoneNumber}</a
@@ -240,77 +331,60 @@
               >{data.phoneNumber.replace("****", data.magicCode)}</a
             >
           {/if}
-        </div>
-        <div>
+        </span>
+        <span class="meta-dot" aria-hidden="true">·</span>
+        <span class="meta-item">
           <span class="mgr-1">{translations.email}:</span><a
             class="content-link email"
             href={`mailto:${data.email}`}>{data.email}</a
           >
-        </div>
+        </span>
       </div>
       {#if data.introduction}
-        <div class="header-item introduction content-text">
+        <p class="header-item introduction content-text">
           {@html data.introduction}
-        </div>
+        </p>
       {/if}
       {#if data.skillTags && data.skillTags.length}
         <div class="header-item">
-          <div class="tags">
+          <ul class="tags">
             {#each data.skillTags as tag}
-              <span class="tag">{tag}</span>
+              <li class="tag">{tag}</li>
             {/each}
-          </div>
+          </ul>
         </div>
       {/if}
-      <div class="switch-locale no-print">
-        {#each languages as language, index}
-          <!-- svelte-ignore a11y-click-events-have-key-events -->
-          <span
-            class={`locale-item ${locale === language ? "active" : ""}`}
-            on:click={() => switchLocale(language)}
-            >{resumeData[language]["language"]}</span
-          >
-          {#if index !== languages.length - 1}
-            <span>/</span>
-          {/if}
-        {/each}
-      </div>
-      <div class="header-actions no-print">
-        <button class="action-btn" type="button" on:click={printPage}>
-          {translations.print}
-        </button>
-        <button class="action-btn" type="button" on:click={exportMarkdown}>
-          {translations.exportMd}
-        </button>
-      </div>
-    </div>
+    </header>
+
     <div class="body">
-      <div class="section">
-        <div class="section-title">
+      <section class="section">
+        <h2 class="section-title">
           <span>{translations.workedCompanies}</span>
-        </div>
+        </h2>
         <div>
           {#each data.workedCompanies as workedCompany}
-            <div class="company-item">
+            <article class="company-item">
               <div class="title-date">
                 <div class="left">
-                  <div class="ex-title">
-                    {#if workedCompany.link}
-                      <a
-                        class="content-link"
-                        href={workedCompany.link}
-                        target="_blank"
-                        rel="noreferrer">{workedCompany.name}</a
-                      >
-                    {:else}
-                      <span>{workedCompany.name}</span>
+                  <div class="title-group">
+                    <h3 class="ex-title">
+                      {#if workedCompany.link}
+                        <a
+                          class="content-link"
+                          href={workedCompany.link}
+                          target="_blank"
+                          rel="noreferrer">{workedCompany.name}</a
+                        >
+                      {:else}
+                        <span>{workedCompany.name}</span>
+                      {/if}
+                      {#if workedCompany.type}
+                        <span class="ex-subtitle">{workedCompany.type}</span>
+                      {/if}
+                    </h3>
+                    {#if workedCompany.jobTitle}
+                      <div class="subtitle">{workedCompany.jobTitle}</div>
                     {/if}
-                    {#if workedCompany.type}
-                      <div class="ex-subtitle">{workedCompany.type}</div>
-                    {/if}
-                    <div class="subtitle">
-                      {workedCompany.jobTitle}
-                    </div>
                   </div>
                 </div>
                 <div class="date-range">
@@ -320,80 +394,80 @@
               </div>
 
               {#if workedCompany.tags && workedCompany.tags.length}
-                <div class="tags">
+                <ul class="tags">
                   {#each workedCompany.tags as experienceTag}
-                    <span class="tag">{experienceTag}</span>
+                    <li class="tag">{experienceTag}</li>
                   {/each}
-                </div>
+                </ul>
               {/if}
               <div class="projects">
                 {#each workedCompany.projects as project}
                   <div class="project-item">
-                    <!-- <div class="title">
-                      {@html project.title}
-                    </div> -->
                     {#if project.description}
-                      <div class="description">{project.description}</div>
+                      <p class="description">{project.description}</p>
                     {/if}
-                    <div class="duties content-text">
-                      {#each project.duties as duty, index}
-                        <div class="list-item">
+                    <ul class="duties content-text">
+                      {#each project.duties as duty}
+                        <li class="list-item">
                           <div class="item-content">
-                            <span class="item-index"
-                              >{@html `${index + 1}.`}</span
-                            >
                             <span>{@html formatContentLink(duty)}</span>
                           </div>
-                        </div>
+                        </li>
                       {/each}
-                    </div>
+                    </ul>
                   </div>
                 {/each}
               </div>
-            </div>
+            </article>
           {/each}
         </div>
-      </div>
+      </section>
 
       {#if data.projects && data.projects.length}
-        <div class="section">
-          <div class="section-title">{translations.projects}</div>
+        <section class="section">
+          <h2 class="section-title"><span>{translations.projects}</span></h2>
           <div class="projects">
             {#each data.projects as project}
-              <div class="project-item">
-                <div class="title">
-                  {@html project.title}
+              <article class="project-item">
+                <div class="title-date">
+                  <h3 class="title">
+                    {@html project.title}
+                  </h3>
+                  {#if project.dateRange}
+                    <div class="date-range">
+                      <span class="range">{project.dateRange}</span>
+                    </div>
+                  {/if}
                 </div>
                 {#if project.description}
-                  <div class="description">{project.description}</div>
+                  <p class="description">{project.description}</p>
                 {/if}
-                <div class="duties">
-                  {#each project.duties as duty, index}
-                    <div class="list-item content-text">
+                <ul class="duties">
+                  {#each project.duties as duty}
+                    <li class="list-item content-text">
                       <div class="item-content">
-                        <span class="item-index">{@html `${index + 1}.`}</span>
                         <span>{@html formatContentLink(duty)}</span>
                       </div>
-                    </div>
+                    </li>
                   {/each}
-                </div>
-              </div>
+                </ul>
+              </article>
             {/each}
           </div>
-        </div>
+        </section>
       {/if}
 
-      <div class="section">
-        <div class="section-title">
+      <section class="section">
+        <h2 class="section-title">
           <span>{translations.education}</span>
-        </div>
+        </h2>
         <div>
           {#each data.education as education}
-            <div class={`education-item ${locale}`}>
+            <article class={`education-item ${locale}`}>
               <div class="title-date">
                 <div class="left">
-                  <div class="ex-title">{education.name}</div>
-                  <div class="ex-subtitle">{education.degree}</div>
+                  <h3 class="ex-title">{education.name}</h3>
+                  <span class="ex-subtitle">{education.degree}</span>
                 </div>
                 <div class="date-range">
                   <span class="range">{education.dateRange}</span>
@@ -402,61 +476,68 @@
               <div class="subtitle">
                 {education.major}
               </div>
-            </div>
+            </article>
           {/each}
         </div>
-      </div>
+      </section>
 
       {#if data.certificates.items.length}
-        <div class="section certificates">
-          <div class="section-title">
+        <section class="section certificates">
+          <h2 class="section-title">
             <span>{translations.certificates}</span>
-          </div>
-          {#each data.certificates.items as certificate}
-            <div class="list-item">
-              <div class="item-content">{certificate}</div>
-            </div>
-          {/each}
-        </div>
+          </h2>
+          <ul class="pill-list">
+            {#each data.certificates.items as certificate}
+              <li class="list-item">
+                <div class="item-content">{certificate}</div>
+              </li>
+            {/each}
+          </ul>
+        </section>
       {/if}
 
       {#if data.languages && data.languages.items.length}
-        <div class="section languages">
-          <div class="section-title">
+        <section class="section languages">
+          <h2 class="section-title">
             <span>{translations.languages}</span>
-          </div>
-          {#each data.languages.items as language}
-            <div class="list-item">
-              <div class="item-content">{language}</div>
-            </div>
-          {/each}
-        </div>
+          </h2>
+          <ul class="pill-list">
+            {#each data.languages.items as language}
+              <li class="list-item">
+                <div class="item-content">{language}</div>
+              </li>
+            {/each}
+          </ul>
+        </section>
       {/if}
 
-      <div class="section">
-        <div class="section-title">
+      <section class="section links-section">
+        <h2 class="section-title">
           <span>{translations.links}</span>
-        </div>
-        {#each data.links.items as link}
-          <div class="list-item">
-            <div class="item-content">
-              <span class="item-title">{link.title}</span>
-              <a
-                class="content-link"
-                href={link.href}
-                target="_blank"
-                rel="noreferrer">{link.href}</a
-              >
-            </div>
-          </div>
-        {/each}
-      </div>
+        </h2>
+        <ul class="links-grid">
+          {#each data.links.items as link}
+            <li class="list-item">
+              <div class="item-content">
+                <span class="item-title">{link.title}</span>
+                <span class="meta-dot" aria-hidden="true">·</span>
+                <a
+                  class="content-link"
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer">{displayUrl(link.href)}</a
+                >
+              </div>
+            </li>
+          {/each}
+        </ul>
+      </section>
     </div>
 
     {#if data.footer}
-      <div class="footer no-print">
+      <footer class="footer no-print">
         {@html data.footer}
-      </div>
+      </footer>
     {/if}
-  </div>
+  </main>
 </div>
