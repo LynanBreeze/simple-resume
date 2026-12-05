@@ -7,5 +7,12 @@ export default defineConfig({
   build: {
     outDir: "docs",
   },
+  css: {
+    preprocessorOptions: {
+      scss: {
+        silenceDeprecations: ["legacy-js-api"],
+      },
+    },
+  },
   plugins: [svelte()],
 });

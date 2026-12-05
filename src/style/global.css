@@ -30,7 +30,40 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    --bg-page: #0b1120;
+    --bg-page-gradient: linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
+    --bg-surface: #111827;
+    --bg-subtle: #1e293b;
+    --bg-tag: #1e293b;
+
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-body: #d1d5db;
+    --text-muted: #94a3b8;
+
+    --accent: #f8fafc;
+    --accent-hover: #ffffff;
+    --accent-soft: #1e293b;
+    --status-text: #34d399;
+    --status-bg: rgba(16, 185, 129, 0.14);
+    --status-dot: #10b981;
+
+    --border: #1f2937;
+    --border-hover: #334155;
+    --border-subtle: #1e293b;
+    --border-card: rgba(255, 255, 255, 0.08);
+    --avatar-ring: rgba(255, 255, 255, 0.14);
+    --link-underline: #475569;
+    --dot-color: #64748b;
+    --meta-dot: #475569;
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3),
+      0 16px 40px -4px rgba(0, 0, 0, 0.45);
+  }
+}
+
+@media screen {
+  :root[data-theme="dark"] {
     --bg-page: #0b1120;
     --bg-page-gradient: linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
     --bg-surface: #111827;
@@ -98,7 +131,8 @@ body {
     margin: 12mm 14mm;
   }
 
-  :root {
+  :root,
+  :root[data-theme="dark"] {
     --bg-page: #ffffff;
     --bg-surface: #ffffff;
     --bg-subtle: #f8fafc;
@@ -108,10 +142,10 @@ body {
     --text-body: #374151;
     --text-muted: #64748b;
     --accent: #0f172a;
-    --border: #e2e8f0;
-    --border-subtle: #f1f5f9;
-    --dot-color: #94a3b8;
-    --meta-dot: #cbd5e1;
+    --border: #cbd5e1;
+    --border-subtle: #e2e8f0;
+    --dot-color: #64748b;
+    --meta-dot: #94a3b8;
   }
 
   .no-print,

@@ -149,7 +149,10 @@
     if (data.projects?.length) {
       lines.push("", `## ${translations.projects}`);
       data.projects.forEach((project) => {
-        lines.push("", `### ${markdownContent(project.title)}`);
+        const projectTitle = project.link
+          ? `[${markdownContent(project.title)}](${project.link})`
+          : markdownContent(project.title);
+        lines.push("", `### ${projectTitle}`);
         if (project.dateRange) lines.push(project.dateRange);
         if (project.description)
           lines.push("", markdownContent(project.description));
@@ -221,26 +224,98 @@
     }, 1500);
   };
 
+  let isDark = false;
+
+  const applyTheme = (dark, persist = false) => {
+    isDark = dark;
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    if (persist) {
+      try {
+        localStorage.setItem("resume-theme", dark ? "dark" : "light");
+      } catch {}
+    }
+  };
+
+  const toggleTheme = () => {
+    applyTheme(!isDark, true);
+  };
+
   onMount(() => {
-    addEventListener("beforeprint", () => {
+    const handleBeforePrint = () => {
       print = true;
-    });
+    };
+    const handleAfterPrint = () => {
+      print = false;
+    };
+    addEventListener("beforeprint", handleBeforePrint);
+    addEventListener("afterprint", handleAfterPrint);
+
+    let savedTheme = null;
+    try {
+      savedTheme = localStorage.getItem("resume-theme");
+    } catch {}
+    if (savedTheme === "dark" || savedTheme === "light") {
+      applyTheme(savedTheme === "dark");
+    } else {
+      isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+
+    return () => {
+      removeEventListener("beforeprint", handleBeforePrint);
+      removeEventListener("afterprint", handleAfterPrint);
+    };
   });
 
   const displayUrl = (url = "") =>
     url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
-  const formatContentLink = (text) => {
+  const escapeRegExp = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  const formatContentLink = (html = "") => {
     const keys = Object.keys(linksMap);
-    let res = text;
-    keys.forEach((key) => {
-      const reg = new RegExp(`${key}`, "g");
-      res = res.replace(
-        reg,
-        `<a class="content-link" href="${linksMap[key]}" target="_blank">${key}</a>`
-      );
-    });
-    return res;
+    if (!keys.length) return html;
+
+    const pattern = new RegExp(`(${keys.map(escapeRegExp).join("|")})`, "g");
+    const doc = new DOMParser().parseFromString(html, "text/html");
+
+    const walk = (node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const text = node.textContent || "";
+        if (!pattern.test(text)) return;
+        pattern.lastIndex = 0;
+        const frag = doc.createDocumentFragment();
+        let lastIndex = 0;
+        let match;
+        while ((match = pattern.exec(text)) !== null) {
+          if (match.index > lastIndex) {
+            frag.appendChild(doc.createTextNode(text.slice(lastIndex, match.index)));
+          }
+          const key = match[0];
+          const anchor = doc.createElement("a");
+          anchor.className = "content-link";
+          anchor.href = linksMap[key];
+          anchor.target = "_blank";
+          anchor.rel = "noreferrer";
+          anchor.textContent = key;
+          frag.appendChild(anchor);
+          lastIndex = match.index + key.length;
+        }
+        if (lastIndex < text.length) {
+          frag.appendChild(doc.createTextNode(text.slice(lastIndex)));
+        }
+        node.parentNode?.replaceChild(frag, node);
+        return;
+      }
+      if (
+        node.nodeType === Node.ELEMENT_NODE &&
+        node.tagName.toLowerCase() !== "a"
+      ) {
+        Array.from(node.childNodes).forEach(walk);
+      }
+    };
+
+    Array.from(doc.body.childNodes).forEach(walk);
+    return doc.body.innerHTML;
   };
 </script>
 
@@ -248,18 +323,41 @@
   <main class="content">
     <header class="header">
       <div class="header-toolbar no-print">
-        <div class="switch-locale">
-          {#each languages as language, index}
-            <button
-              type="button"
-              class={`locale-item ${locale === language ? "active" : ""}`}
-              on:click={() => switchLocale(language)}
-              >{resumeData[language]["language"]}</button
-            >
-            {#if index !== languages.length - 1}
-              <span class="locale-sep" aria-hidden="true">/</span>
+        <div class="toolbar-top">
+          <div class="switch-locale">
+            {#each languages as language, index}
+              <button
+                type="button"
+                class={`locale-item ${locale === language ? "active" : ""}`}
+                on:click={() => switchLocale(language)}
+                >{resumeData[language]["language"]}</button
+              >
+              {#if index !== languages.length - 1}
+                <span class="locale-sep" aria-hidden="true">/</span>
+              {/if}
+            {/each}
+          </div>
+          <button
+            type="button"
+            class="theme-btn"
+            on:click={toggleTheme}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            title={isDark ? "Light mode" : "Dark mode"}
+          >
+            {#if isDark}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" /><path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" /><path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+              </svg>
+            {:else}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
             {/if}
-          {/each}
+          </button>
         </div>
         <div class="header-actions">
           <button class="action-btn" type="button" on:click={printPage}>
@@ -431,7 +529,16 @@
               <article class="project-item">
                 <div class="title-date">
                   <h3 class="title">
-                    {@html project.title}
+                    {#if project.link}
+                      <a
+                        class="content-link"
+                        href={project.link}
+                        target="_blank"
+                        rel="noreferrer">{project.title}</a
+                      >
+                    {:else}
+                      {@html project.title}
+                    {/if}
                   </h3>
                   {#if project.dateRange}
                     <div class="date-range">
