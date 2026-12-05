@@ -4,7 +4,7 @@
 
 一个简洁、轻量的现代极简简历网页应用（基于 Svelte + Vite），开箱支持网页浏览、A4 PDF 打印和 Markdown 导出。
 
-[https://i.imgur.com/M5Cj6rJ.jpeg]
+![](https://i.imgur.com/M5Cj6rJ.jpeg)
 
 ## 特性
 

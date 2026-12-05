@@ -4,7 +4,7 @@ English | [简体中文](./README.zh-CN.md)
 
 A clean, lightweight, minimalist resume web app built with Svelte and Vite — ready for web viewing, A4 PDF printing, and Markdown export.
 
-[https://i.imgur.com/M5Cj6rJ.jpeg]
+![](https://i.imgur.com/M5Cj6rJ.jpeg)
 
 ## Features
 
